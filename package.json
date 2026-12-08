@@ -26,9 +26,9 @@
     "check": "pnpm format:check && pnpm typecheck && pnpm build && pnpm test"
   },
   "devDependencies": {
-    "@types/node": "^24.3.0",
-    "prettier": "^3.6.2",
-    "tsx": "^4.20.5",
-    "typescript": "^5.9.2"
+    "@types/node": "^24.19.4",
+    "prettier": "^3.10.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
   }
 }

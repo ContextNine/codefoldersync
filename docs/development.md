@@ -93,3 +93,14 @@ A repository candidate requires format, typecheck, tests, build, the focused V3 
 - Operator-visible conflicts: conflicts.
 - Setup or service behavior: installation and operations.
 - Proof workload: scenarios and this document.
+
+## Dependency validation, December 8, 2026
+
+The refreshed CLI development dependencies pass the full Linux check in a
+disposable source copy on Wootbook: 57 tests pass, with one existing nested-mount
+case skipped because its container image is unavailable. The suite preserves its
+sentinel-root restrictions. macOS is not acceptance for Linux-specific fixtures.
+The local website also refreshes its supported dependencies, removes known audit
+findings and runs both rendering journeys against the actual local Workers
+runtime rather than importing Worker-only modules into Node. No daily-driver
+service or hosted site is activated by these checks.

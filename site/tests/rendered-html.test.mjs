@@ -1,25 +1,36 @@
 import assert from "node:assert/strict";
-import test from "node:test";
+import test, { after, before } from "node:test";
+import { fileURLToPath } from "node:url";
+import { unstable_dev } from "wrangler";
 
-async function render(pathname) {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
-  const { default: worker } = await import(workerUrl.href);
+let worker;
 
-  return worker.fetch(
-    new Request(`http://localhost${pathname}`, {
-      headers: { accept: "text/html" },
-    }),
+before(async () => {
+  worker = await unstable_dev(
+    fileURLToPath(new URL("../dist/server/index.js", import.meta.url)),
     {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
+      config: fileURLToPath(
+        new URL("../dist/server/wrangler.json", import.meta.url),
+      ),
+      local: true,
+      ip: "127.0.0.1",
+      port: 0,
+      persist: false,
+      logLevel: "error",
+      experimental: {
+        disableExperimentalWarning: true,
+        disableDevRegistry: true,
       },
     },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
   );
+});
+
+after(async () => {
+  await worker?.stop();
+});
+
+async function render(pathname) {
+  return worker.fetch(pathname, { headers: { accept: "text/html" } });
 }
 
 test("server-renders the landing page and social metadata", async () => {

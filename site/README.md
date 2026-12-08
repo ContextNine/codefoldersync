@@ -26,5 +26,6 @@ npm run lint
 npm test
 ```
 
-`npm test` performs a production build and checks the rendered landing page and
-one representative documentation route.
+`npm test` performs a production build, starts an isolated local Workers runtime
+on loopback, checks the landing page and one representative documentation route,
+and stops that runtime afterward. It does not connect to a Cloudflare account.
